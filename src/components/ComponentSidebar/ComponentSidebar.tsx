@@ -2,19 +2,23 @@ import { useState } from "react";
 
 import cpus from "../../data/cpus.json";
 import gpus from "../../data/gpus.json";
+import motherboards from "../../data/motherboards.json";
 
 import type { Cpu } from "../../types/cpu";
 import type { Gpu } from "../../types/gpu";
+import type { Motherboard } from "../../types/motherboard";
 
 
 type ComponentSidebarProps = {
   onCpuSelect: (cpu: Cpu) => void;
   onGpuSelect: (gpu: Gpu) => void;
+  onMotherboardSelect: (motherboard: Motherboard) => void;
 };
 
 export function ComponentSidebar({
   onCpuSelect,
   onGpuSelect,
+  onMotherboardSelect,
 }: ComponentSidebarProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<string | null>(null);
@@ -78,6 +82,26 @@ export function ComponentSidebar({
               <span>{gpu.vram}</span>
               <span>{gpu.power} cores</span>
               <span>{gpu.price} kr</span>
+            </button>
+          ))}
+        </div>
+
+      )}
+      {selectedCategory === "Motherboard" && (
+        <div className="product-list">
+          <h3>Select Motherboard</h3>
+
+          {(motherboards as Motherboard[]).map((motherboard) => (
+            <button
+              key={motherboard.id}
+              className="product-card"
+              onClick={() => onMotherboardSelect(motherboard)}
+            >
+              <strong>{motherboard.name}</strong>
+              <span>{motherboard.socket}</span>
+              <span>{motherboard.formFactor} cores</span>
+              <span>{motherboard.ramType}</span>
+              <span>{motherboard.price} kr</span>
             </button>
           ))}
         </div>

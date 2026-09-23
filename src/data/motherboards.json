@@ -1,0 +1,29 @@
+[
+  {
+    "id": "mb-1",
+    "name": "ASUS ROG Strix B850-F Gaming WiFi",
+    "brand": "ASUS",
+    "socket": "AM5",
+    "formFactor": "ATX",
+    "ramType": "DDR5",
+    "price": 3490
+  },
+  {
+    "id": "mb-2",
+    "name": "MSI MAG X870 Tomahawk WiFi",
+    "brand": "MSI",
+    "socket": "AM5",
+    "formFactor": "ATX",
+    "ramType": "DDR5",
+    "price": 4290
+  },
+  {
+    "id": "mb-3",
+    "name": "ASUS ROG Strix Z890-F Gaming WiFi",
+    "brand": "ASUS",
+    "socket": "LGA1851",
+    "formFactor": "ATX",
+    "ramType": "DDR5",
+    "price": 4990
+  }
+]

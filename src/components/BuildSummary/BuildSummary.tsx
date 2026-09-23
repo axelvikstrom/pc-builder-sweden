@@ -9,7 +9,8 @@ export function BuildSummary({
 }: BuildSummaryProps) {
   const totalPrice = 
   (build.cpu?.price ?? 0) +
-  (build.gpu?.price ?? 0);
+  (build.gpu?.price ?? 0) +
+  (build.motherboard?.price ?? 0);
 
   return (
     <aside className="panel">
@@ -25,6 +26,10 @@ export function BuildSummary({
 
         <p>
             GPU: {build.gpu ? build.gpu.name : "-"}
+        </p>
+
+        <p>
+            Motherboard: {build.motherboard ? build.motherboard.name: "-"}
         </p>
 
         <p>RAM: -</p>
