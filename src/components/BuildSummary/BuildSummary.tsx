@@ -1,13 +1,15 @@
-import type { Cpu } from "../../types/cpu";
+import type { Build } from "../../types/build";
 
 type BuildSummaryProps = {
-  selectedCpu: Cpu | null;
+  build: Build;
 };
 
 export function BuildSummary({
-  selectedCpu,
+  build,
 }: BuildSummaryProps) {
-  const totalPrice = selectedCpu?.price ?? 0;
+  const totalPrice = 
+  (build.cpu?.price ?? 0) +
+  (build.gpu?.price ?? 0);
 
   return (
     <aside className="panel">
@@ -18,10 +20,13 @@ export function BuildSummary({
         <p>Motherboard: -</p>
 
         <p>
-          CPU: {selectedCpu ? selectedCpu.name : "-"}
+          CPU: {build.cpu ? build.cpu.name : "-"}
         </p>
 
-        <p>GPU: -</p>
+        <p>
+            GPU: {build.gpu ? build.gpu.name : "-"}
+        </p>
+
         <p>RAM: -</p>
         <p>Storage: -</p>
         <p>PSU: -</p>

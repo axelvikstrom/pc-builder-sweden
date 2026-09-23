@@ -1,0 +1,26 @@
+[
+  {
+    "id": "gpu-1",
+    "name": "NVIDIA GeForce RTX 5070",
+    "brand": "NVIDIA",
+    "vram": 12,
+    "power": 250,
+    "price": 7490
+  },
+  {
+    "id": "gpu-2",
+    "name": "NVIDIA GeForce RTX 5080",
+    "brand": "NVIDIA",
+    "vram": 16,
+    "power": 360,
+    "price": 13990
+  },
+  {
+    "id": "gpu-3",
+    "name": "AMD Radeon RX 9070 XT",
+    "brand": "AMD",
+    "vram": 16,
+    "power": 304,
+    "price": 8990
+  }
+]
