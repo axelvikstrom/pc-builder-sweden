@@ -1,17 +1,25 @@
+import { useState } from "react";
 import "./App.css"
 
 import { ComponentSidebar } from "./components/ComponentSidebar/ComponentSidebar"
 import { PcViewer } from "./components/PcViewer/PcViewer"
 import { BuildSummary } from "./components/BuildSummary/BuildSummary"
 
-function App() {
+import type { Cpu } from "./types/cpu";
+
+function App() 
+{
+  const [selectedCpu, setSelectedCpu] = useState<Cpu | null>(null);
+
   return (
     <div className="app-layout">
-      <ComponentSidebar />
+      <ComponentSidebar onCpuSelect={setSelectedCpu} />
+
       <PcViewer />
-      <BuildSummary />
+
+      <BuildSummary selectedCpu={selectedCpu} />
     </div>
   );
 }
 
-export default App
+export default App;

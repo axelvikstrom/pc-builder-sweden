@@ -43,7 +43,7 @@
     background: #303744;
 }
 
--pc.placeholder 
+.pc.placeholder 
 {
     flex: 1;
     display: flex;
@@ -57,4 +57,34 @@
 
     color: #888;
 
+}
+
+.product-list 
+{
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.product-card 
+{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    padding: 12px;
+    border: 1px solid #343b47;
+    border-radius: 8px;
+
+    background: #20252e;
+    color: white;
+    
+    text-align: left;
+    cursor: pointer;
+}
+
+.product-card:hover 
+{
+    background: #2b323d;
 }
