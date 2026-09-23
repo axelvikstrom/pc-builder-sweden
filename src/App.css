@@ -88,3 +88,28 @@
 {
     background: #2b323d;
 }
+
+.compatibility-result 
+{
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.compatibility-result.compatible 
+{
+    background: rgba(46, 160, 67, 0.15);
+    border: 1px solid #2ea043;
+}
+
+.compatibility-result.warning 
+{
+    background: rgba(210, 153, 34, 0.15);
+    border: 1px solid #d29922;
+}
+
+.compatibility-result.incompatible 
+{
+    background: rgba(248, 81, 73, 0.15);
+    border: 1px solid #f85149;
+}

@@ -1,4 +1,5 @@
 import type { Build } from "../../types/build";
+import { checkCompatibility } from "../../compatibility/checkCompatibility";
 
 type BuildSummaryProps = {
   build: Build;
@@ -11,6 +12,8 @@ export function BuildSummary({
   (build.cpu?.price ?? 0) +
   (build.gpu?.price ?? 0) +
   (build.motherboard?.price ?? 0);
+
+  const compatibilityResults = checkCompatibility(build);
 
   return (
     <aside className="panel">
@@ -41,6 +44,24 @@ export function BuildSummary({
       <hr />
 
       <h3>Total: {totalPrice} kr</h3>
+
+      <hr />
+
+      <h3>Compatibility</h3>
+
+      {compatibilityResults.length === 0 && (
+        <p>Select more components to check compatibility.</p>
+      )}
+
+      {compatibilityResults.map((result, index) => (
+        <div
+        key={index}
+        className={`compatibility-result ${result.status.toLowerCase()}`}
+        >
+        <strong></strong>
+        <p>{result.message}</p>
+        </div>
+    ))}
     </aside>
   );
 }
