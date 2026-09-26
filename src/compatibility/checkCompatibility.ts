@@ -72,7 +72,39 @@ build: Build
                 message: `The selected motherboard uses ${build.motherboard.formFactor}, but the selected case does not support that form factor.`,
             });
         }
-    }   
+    }
+    
+    if (build.psu) {
+        const cpuPower = build.cpu?.power ?? 0;
+        const gpuPower = build.gpu?.power ?? 0;
+
+        const otherComponentsPower = 100;
+
+        const estimatedPower =
+        cpuPower +
+        gpuPower +
+        otherComponentsPower;
+
+        const recommendedPower =
+        Math.ceil(estimatedPower * 1.25);
+
+        if (build.psu.wattage < estimatedPower) {
+            results.push({
+                status: 'INCOMPATIBLE',
+                message: `The selected PSU (${build.psu.wattage}W) is not sufficient for the estimated power consumption (${estimatedPower}W).`,
+            });
+        } else if (build.psu.wattage < recommendedPower) {
+            results.push({
+                status: 'WARNING',
+                message: `The selected PSU may have too little saftey margin. Estimated usage is ${estimatedPower}W, but the recommended wattage is ${recommendedPower}W.`,
+            });
+        } else {
+            results.push ({
+                status: 'COMPATIBLE',
+                message: `The selected PSU provides enough power for the estimated ${estimatedPower}W system load.`,
+            })
+        }
+    }
 
     return results;
 }

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "psu-1",
+    "name": "Corsair RM750e",
+    "brand": "Corsair",
+    "wattage": 750,
+    "efficiency": "80+ Gold",
+    "price": 1490
+  },
+  {
+    "id": "psu-2",
+    "name": "Seasonic Focus GX-850",
+    "brand": "Seasonic",
+    "wattage": 850,
+    "efficiency": "80+ Gold",
+    "price": 1790
+  },
+  {
+    "id": "psu-3",
+    "name": "be quiet! Pure Power 12 M 1000W",
+    "brand": "be quiet!",
+    "wattage": 1000,
+    "efficiency": "80+ Gold",
+    "price": 2190
+  }
+]

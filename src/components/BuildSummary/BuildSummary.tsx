@@ -14,8 +14,14 @@ export function BuildSummary({
   (build.motherboard?.price ?? 0) +
   (build.ram?.price ?? 0) +
   (build.pcCase?.price ?? 0);
+  (build.psu?.price ?? 0);
 
   const compatibilityResults = checkCompatibility(build);
+
+  const estimatedPower =
+  (build.cpu?.power ?? 0) +
+  (build.gpu?.power ?? 0) +
+  100;
 
   return (
     <aside className="panel">
@@ -40,15 +46,24 @@ export function BuildSummary({
           RAM: {build.ram ? build.ram.name : "-"}
         </p>
 
+        <p>
+          Storage: -
+        </p>
 
-        <p>Storage: -</p>
-        <p>PSU: -</p>
-        <p>Cooling: -</p>
+        <p>
+          PSU: {build.psu ? build.psu.name : "-"}
+        </p>
+
+        <p>
+          Cooling: -
+          </p>
       </div>
 
       <hr />
 
       <h3>Total: {totalPrice} kr</h3>
+
+      <p>Estimated Power: {estimatedPower}W</p>
 
       <hr />
 

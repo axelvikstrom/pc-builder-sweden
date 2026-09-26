@@ -5,12 +5,14 @@ import gpus from "../../data/gpus.json";
 import motherboards from "../../data/motherboards.json";
 import ram from "../../data/ram.json";
 import cases from "../../data/cases.json";
+import psus from "../../data/psus.json";
 
 import type { Cpu } from "../../types/cpu";
 import type { Gpu } from "../../types/gpu";
 import type { Motherboard } from "../../types/motherboard";
 import type { Ram } from "../../types/ram";
 import type { PcCase } from "../../types/case";
+import type { Psu } from "../../types/psu";
 
 
 
@@ -20,6 +22,7 @@ type ComponentSidebarProps = {
   onMotherboardSelect: (motherboard: Motherboard) => void;
   onRamSelect: (ram: Ram) => void;
   onCaseSelect: (pcCase: PcCase) => void;
+  onPsuSelect: (psu: Psu) => void;
 };
 
 export function ComponentSidebar({
@@ -28,6 +31,7 @@ export function ComponentSidebar({
   onMotherboardSelect,
   onRamSelect,
   onCaseSelect,
+  onPsuSelect,
 }: ComponentSidebarProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<string | null>(null);
@@ -161,6 +165,26 @@ export function ComponentSidebar({
           ))}
         </div>
       )}
+
+      {selectedCategory === "PSU" && (
+        <div className="product-list">
+          <h3>Select PSU</h3>
+
+          {(psus as Psu[]).map((psu) => (
+            <button
+              key={psu.id}
+              className="product-card"
+              onClick={() => onPsuSelect(psu)}
+            >
+              <strong>{psu.name}</strong>
+              <span>{psu.wattage} W</span>
+              <span>{psu.efficiency}</span>
+              <span>{psu.price} kr</span>
+            </button>
+          ))}
+        </div>
+      )}
+
     </aside>
   );
 }

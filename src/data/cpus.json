@@ -5,7 +5,8 @@
     "brand": "AMD",
     "socket": "AM5",
     "cores": 8,
-    "price": 6490
+    "price": 6490,
+    "power": 105
   },
   {
     "id": "cpu-2",
@@ -13,7 +14,8 @@
     "brand": "AMD",
     "socket": "AM5",
     "cores": 6,
-    "price": 3290
+    "price": 3290,
+    "power": 2000
   },
   {
     "id": "cpu-3",
@@ -21,6 +23,7 @@
     "brand": "Intel",
     "socket": "LGA1851",
     "cores": 20,
-    "price": 4990
+    "price": 4990,
+    "power": 125
   }
 ]

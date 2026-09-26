@@ -5,4 +5,5 @@ export type Cpu = {
   socket: string;
   cores: number;
   price: number;
+  power: number;
 };
