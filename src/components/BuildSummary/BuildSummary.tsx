@@ -12,6 +12,7 @@ export function BuildSummary({
   (build.cpu?.price ?? 0) +
   (build.gpu?.price ?? 0) +
   (build.motherboard?.price ?? 0);
+  (build.ram?.price ?? 0);
 
   const compatibilityResults = checkCompatibility(build);
 
@@ -21,21 +22,24 @@ export function BuildSummary({
 
       <div className="summary-list">
         <p>Case: -</p>
-        <p>Motherboard: -</p>
 
         <p>
           CPU: {build.cpu ? build.cpu.name : "-"}
         </p>
 
         <p>
-            GPU: {build.gpu ? build.gpu.name : "-"}
+          GPU: {build.gpu ? build.gpu.name : "-"}
         </p>
 
         <p>
-            Motherboard: {build.motherboard ? build.motherboard.name: "-"}
+          Motherboard: {build.motherboard ? build.motherboard.name: "-"}
         </p>
 
-        <p>RAM: -</p>
+        <p>
+          RAM: {build.ram ? build.ram.name : "-"}
+        </p>
+
+
         <p>Storage: -</p>
         <p>PSU: -</p>
         <p>Cooling: -</p>

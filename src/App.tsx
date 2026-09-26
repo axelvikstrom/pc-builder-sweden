@@ -8,6 +8,7 @@ import { BuildSummary } from "./components/BuildSummary/BuildSummary"
 import type { Cpu } from "./types/cpu";
 import type { Gpu } from "./types/gpu";
 import type { Motherboard } from "./types/motherboard";
+import type { Ram } from "./types/ram";
 
 import type { Build } from "./types/build";
 
@@ -16,6 +17,7 @@ function App() {
     cpu: null,
     gpu: null,
     motherboard: null,
+    ram: null,
   });
 
   function handleCpuSelect(cpu: Cpu) {
@@ -38,6 +40,13 @@ function App() {
     }));
   }
 
+  function handleRamSelect(ram: Ram) {
+    setBuild((currentBuild) => ({
+      ...currentBuild,
+      ram: ram,
+    }));
+  }
+
   return (
     <div className="app-layout">
       
@@ -45,6 +54,7 @@ function App() {
       onCpuSelect={handleCpuSelect}
       onGpuSelect={handleGpuSelect}
       onMotherboardSelect={handleMotherboardSelect} 
+      onRamSelect={handleRamSelect}
       />
 
       <PcViewer />

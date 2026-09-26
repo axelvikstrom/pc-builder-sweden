@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ram-1",
+    "name": "Corsair Vengeance 32GB DDR5",
+    "brand": "Corsair",
+    "type": "DDR5",
+    "modules": 2,
+    "capacityPerModule": 16,
+    "totalCapacity": 32,
+    "price": 1490
+  },
+  {
+    "id": "ram-2",
+    "name": "Kingston Fury Beast 64GB DDR5",
+    "brand": "Kingston",
+    "type": "DDR5",
+    "modules": 2,
+    "capacityPerModule": 32,
+    "totalCapacity": 64,
+    "price": 2590
+  },
+  {
+    "id": "ram-3",
+    "name": "Corsair Vengeance 32GB DDR4",
+    "brand": "Corsair",
+    "type": "DDR4",
+    "modules": 2,
+    "capacityPerModule": 16,
+    "totalCapacity": 32,
+    "price": 1090
+  }
+]

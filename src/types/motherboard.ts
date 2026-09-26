@@ -6,6 +6,8 @@ export type Motherboard =
     socket: string;
     formFactor: string;
     ramType: string;
+    ramSlots: number;
+    maxRam: number;
     price: number;
 
 };

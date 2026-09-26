@@ -6,7 +6,9 @@
     "socket": "AM5",
     "formFactor": "ATX",
     "ramType": "DDR5",
-    "price": 3490
+    "price": 3490,
+    "ramSlots": 4,
+    "maxRam": 256
   },
   {
     "id": "mb-2",
