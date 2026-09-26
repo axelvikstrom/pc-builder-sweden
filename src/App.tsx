@@ -9,6 +9,7 @@ import type { Cpu } from "./types/cpu";
 import type { Gpu } from "./types/gpu";
 import type { Motherboard } from "./types/motherboard";
 import type { Ram } from "./types/ram";
+import type { PcCase } from "./types/case";
 
 import type { Build } from "./types/build";
 
@@ -18,6 +19,7 @@ function App() {
     gpu: null,
     motherboard: null,
     ram: null,
+    pcCase: null,
   });
 
   function handleCpuSelect(cpu: Cpu) {
@@ -47,6 +49,13 @@ function App() {
     }));
   }
 
+  function handleCaseSelect(pcCase: PcCase) {
+    setBuild((currentBuild) => ({
+      ...currentBuild,
+      pcCase: pcCase,
+    }));
+  }
+
   return (
     <div className="app-layout">
       
@@ -55,6 +64,7 @@ function App() {
       onGpuSelect={handleGpuSelect}
       onMotherboardSelect={handleMotherboardSelect} 
       onRamSelect={handleRamSelect}
+      onCaseSelect={handleCaseSelect}
       />
 
       <PcViewer />

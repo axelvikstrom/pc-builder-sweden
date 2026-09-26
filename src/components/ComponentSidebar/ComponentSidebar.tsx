@@ -4,11 +4,14 @@ import cpus from "../../data/cpus.json";
 import gpus from "../../data/gpus.json";
 import motherboards from "../../data/motherboards.json";
 import ram from "../../data/ram.json";
+import cases from "../../data/cases.json";
 
 import type { Cpu } from "../../types/cpu";
 import type { Gpu } from "../../types/gpu";
 import type { Motherboard } from "../../types/motherboard";
 import type { Ram } from "../../types/ram";
+import type { PcCase } from "../../types/case";
+
 
 
 type ComponentSidebarProps = {
@@ -16,6 +19,7 @@ type ComponentSidebarProps = {
   onGpuSelect: (gpu: Gpu) => void;
   onMotherboardSelect: (motherboard: Motherboard) => void;
   onRamSelect: (ram: Ram) => void;
+  onCaseSelect: (pcCase: PcCase) => void;
 };
 
 export function ComponentSidebar({
@@ -23,6 +27,7 @@ export function ComponentSidebar({
   onGpuSelect,
   onMotherboardSelect,
   onRamSelect,
+  onCaseSelect,
 }: ComponentSidebarProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<string | null>(null);
@@ -126,6 +131,33 @@ export function ComponentSidebar({
               <span>{ram.totalCapacity} GB</span>
               <span>{ram.price} kr</span>
             </button>
+          ))}
+        </div>
+      )}
+
+      {selectedCategory === "Case" && (
+        <div className="product-list">
+          <h3>Select Case</h3>
+
+          {(cases as PcCase[]).map((pcCase) => (
+            <button
+              key={pcCase.id}
+              className="product-card"
+              onClick={() => onCaseSelect(pcCase)}
+      >
+              <strong>{pcCase.name}</strong>
+
+              <span>
+              Supports:{" "}
+              {pcCase.supportedMotherboardFormFactors.join(", ")}
+              </span>
+
+              <span>
+              Max GPU length: {pcCase.maxGpuLength} mm
+              </span>
+
+              <span>{pcCase.price} kr</span>
+              </button>
           ))}
         </div>
       )}

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "case-1",
+    "name": "Fractal Design North",
+    "brand": "Fractal Design",
+    "supportedMotherboardFormFactors": [
+      "ATX",
+      "Micro-ATX",
+      "Mini-ITX"
+    ],
+    "maxGpuLength": 355,
+    "maxCpuCoolerHeight": 170,
+    "price": 1690
+  },
+  {
+    "id": "case-2",
+    "name": "NZXT H5 Flow",
+    "brand": "NZXT",
+    "supportedMotherboardFormFactors": [
+      "ATX",
+      "Micro-ATX",
+      "Mini-ITX"
+    ],
+    "maxGpuLength": 365,
+    "maxCpuCoolerHeight": 165,
+    "price": 1190
+  },
+  {
+    "id": "case-3",
+    "name": "Cooler Master NR200P",
+    "brand": "Cooler Master",
+    "supportedMotherboardFormFactors": [
+      "Mini-ITX"
+    ],
+    "maxGpuLength": 330,
+    "maxCpuCoolerHeight": 155,
+    "price": 1090
+  }
+]
