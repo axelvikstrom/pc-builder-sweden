@@ -6,6 +6,7 @@ import motherboards from "../../data/motherboards.json";
 import ram from "../../data/ram.json";
 import cases from "../../data/cases.json";
 import psus from "../../data/psus.json";
+import cooling from "../../data/cooling.json";
 
 import type { Cpu } from "../../types/cpu";
 import type { Gpu } from "../../types/gpu";
@@ -13,6 +14,7 @@ import type { Motherboard } from "../../types/motherboard";
 import type { Ram } from "../../types/ram";
 import type { PcCase } from "../../types/case";
 import type { Psu } from "../../types/psu";
+import type { Cooling } from "../../types/cooling";
 
 
 
@@ -23,6 +25,7 @@ type ComponentSidebarProps = {
   onRamSelect: (ram: Ram) => void;
   onCaseSelect: (pcCase: PcCase) => void;
   onPsuSelect: (psu: Psu) => void;
+  onCoolingSelect: (cooling: Cooling) => void;
 };
 
 export function ComponentSidebar({
@@ -32,6 +35,7 @@ export function ComponentSidebar({
   onRamSelect,
   onCaseSelect,
   onPsuSelect,
+  onCoolingSelect,
 }: ComponentSidebarProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<string | null>(null);
@@ -185,6 +189,33 @@ export function ComponentSidebar({
         </div>
       )}
 
+      {selectedCategory === "Cooling" && (
+        <div className="product-list">
+          <h3>Select Cooling</h3>
+
+          {(cooling as Cooling[]).map((cooler) => (
+            <button
+              key={cooler.id}
+              className="product-card"
+              onClick={() => onCoolingSelect(cooler)}
+            >
+              <strong>{cooler.name}</strong>
+              <span>{cooler.type}</span>
+              <span>
+                Supports: {cooler.supportedSockets.join(", ")}
+              </span>
+
+              {cooler.height && <span>Height: {cooler.height} mm</span>}
+
+              {cooler.radiatorSize && (
+                <span>Radiator Size: {cooler.radiatorSize} mm</span>
+              )}
+
+              <span>{cooler.price}</span>
+            </button>
+          ))}
+        </div>
+      )}
     </aside>
   );
 }

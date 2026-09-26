@@ -11,6 +11,7 @@ import type { Motherboard } from "./types/motherboard";
 import type { Ram } from "./types/ram";
 import type { PcCase } from "./types/case";
 import type { Psu } from "./types/psu";
+import type { Cooling } from "./types/cooling";
 
 import type { Build } from "./types/build";
 
@@ -22,6 +23,7 @@ function App() {
     ram: null,
     pcCase: null,
     psu: null,
+    cooling: null,
   });
 
   function handleCpuSelect(cpu: Cpu) {
@@ -65,6 +67,13 @@ function App() {
     }));
   }
 
+  function handleCoolingSelect(cooling: Cooling) {
+    setBuild((currentBuild) => ({
+      ...currentBuild,
+      cooling: cooling,
+    }));
+  }
+
   return (
     <div className="app-layout">
       
@@ -75,6 +84,7 @@ function App() {
       onRamSelect={handleRamSelect}
       onCaseSelect={handleCaseSelect}
       onPsuSelect={handlePsuSelect}
+      onCoolingSelect={handleCoolingSelect}
       />
 
       <PcViewer />

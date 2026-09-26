@@ -13,8 +13,9 @@ export function BuildSummary({
   (build.gpu?.price ?? 0) +
   (build.motherboard?.price ?? 0) +
   (build.ram?.price ?? 0) +
-  (build.pcCase?.price ?? 0);
-  (build.psu?.price ?? 0);
+  (build.pcCase?.price ?? 0) +
+  (build.psu?.price ?? 0) +
+  (build.cooling?.price ?? 0);
 
   const compatibilityResults = checkCompatibility(build);
 
@@ -55,7 +56,7 @@ export function BuildSummary({
         </p>
 
         <p>
-          Cooling: -
+          Cooling: - {build.cooling ? build.cooling.name : "-"}
           </p>
       </div>
 

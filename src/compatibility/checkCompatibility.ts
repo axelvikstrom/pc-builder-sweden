@@ -106,5 +106,46 @@ build: Build
         }
     }
 
+    if (build.cooling && build.cpu) {
+        const supportCpuSocket =
+            build.cooling.supportedSockets.includes(
+                build.cpu.socket
+            );
+
+        if (supportCpuSocket) {
+            results.push({
+                status: 'COMPATIBLE',
+                message: `The selected cooler supports the CPU socket ${build.cpu.socket}.`,
+            });
+        } else {
+            results.push({
+                status: 'INCOMPATIBLE',
+                message: `The selected cooler does not support the CPU socket ${build.cpu.socket}.`,
+            });
+        }
+    }
+
+    if (
+        build.cooling &&
+        build.pcCase &&
+        build.cooling.type === "Air" &&
+        build.cooling.height !== null
+    ) {
+        if(
+            build.cooling.height <=
+            build.pcCase.maxCpuCoolerHeight
+        ) {
+            results.push({
+                status: "COMPATIBLE",
+                message: `The cooler height of ${build.cooling.height} mm fits within the case's maximum CPU cooler height of ${build.pcCase.maxCpuCoolerHeight} mm.`,
+            });
+        } else {
+            results.push({
+                status: "INCOMPATIBLE",
+                message: `The cooler is ${build.cooling.height} mm tall, but the case only supports CPU coolers up to ${build.pcCase.maxCpuCoolerHeight} mm.`,
+            })
+        }
+    }
+
     return results;
 }
