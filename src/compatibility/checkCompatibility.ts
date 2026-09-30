@@ -147,5 +147,32 @@ build: Build
         }
     }
 
+    if (
+        build.cooling &&
+        build.pcCase &&
+        build.cooling.type === "AIO" &&
+        build.cooling.radiatorSize !== null
+    ) {
+        const radiatorSupported =
+        build.pcCase.supportedRadiatorSizes.includes(
+            build.cooling.radiatorSize
+        );
+
+        if (radiatorSupported) {
+            results.push({
+                status: "COMPATIBLE",
+                message: `The case supports the selected ${build.cooling.radiatorSize} mm radiator.`,
+    });
+    } else {
+        results.push({
+            status: "INCOMPATIBLE",
+            message: `The selected cooler uses a ${build.cooling.radiatorSize} mm radiator, but the case does not support that radiator size.`
+        });
+    }
+
+    }
+
+
+
     return results;
 }
