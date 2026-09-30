@@ -5,6 +5,7 @@ import type { Ram } from "./ram";
 import type { PcCase } from "./case";
 import type { Psu } from "./psu";
 import type { Cooling } from "./cooling";
+import type { Storage } from "./storage";
 
 export type Build = {
     cpu: Cpu | null;
@@ -14,4 +15,5 @@ export type Build = {
     pcCase: PcCase | null;
     psu: Psu | null;
     cooling: Cooling | null;
+    storage: Storage | null;
 };

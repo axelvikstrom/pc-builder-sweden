@@ -8,6 +8,7 @@ export type Motherboard =
     ramType: string;
     ramSlots: number;
     maxRam: number;
+    m2Slots: number;
+    sataPorts: number;
     price: number;
-
 };

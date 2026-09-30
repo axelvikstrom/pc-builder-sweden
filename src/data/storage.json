@@ -1,0 +1,26 @@
+[
+  {
+    "id": "storage-1",
+    "name": "Samsung 990 EVO Plus 1TB",
+    "brand": "Samsung",
+    "interface": "M.2",
+    "capacity": 1000,
+    "price": 1090
+  },
+  {
+    "id": "storage-2",
+    "name": "WD Black SN850X 2TB",
+    "brand": "Western Digital",
+    "interface": "M.2",
+    "capacity": 2000,
+    "price": 1790
+  },
+  {
+    "id": "storage-3",
+    "name": "Samsung 870 EVO 1TB",
+    "brand": "Samsung",
+    "interface": "SATA",
+    "capacity": 1000,
+    "price": 990
+  }
+]

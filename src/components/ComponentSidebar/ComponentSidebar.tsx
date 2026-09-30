@@ -7,6 +7,7 @@ import ram from "../../data/ram.json";
 import cases from "../../data/cases.json";
 import psus from "../../data/psus.json";
 import cooling from "../../data/cooling.json";
+import storage from "../../data/storage.json";
 
 import type { Cpu } from "../../types/cpu";
 import type { Gpu } from "../../types/gpu";
@@ -15,6 +16,7 @@ import type { Ram } from "../../types/ram";
 import type { PcCase } from "../../types/case";
 import type { Psu } from "../../types/psu";
 import type { Cooling } from "../../types/cooling";
+import type { Storage } from "../../types/storage";
 
 
 
@@ -26,6 +28,7 @@ type ComponentSidebarProps = {
   onCaseSelect: (pcCase: PcCase) => void;
   onPsuSelect: (psu: Psu) => void;
   onCoolingSelect: (cooling: Cooling) => void;
+  onStorageSelect: (storage: Storage) => void;
 };
 
 export function ComponentSidebar({
@@ -36,6 +39,7 @@ export function ComponentSidebar({
   onCaseSelect,
   onPsuSelect,
   onCoolingSelect,
+  onStorageSelect,
 }: ComponentSidebarProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<string | null>(null);
@@ -108,7 +112,7 @@ export function ComponentSidebar({
         <div className="product-list">
           <h3>Select Motherboard</h3>
 
-          {(motherboards as Motherboard[]).map((motherboard) => (
+          {(motherboards as Motherboard[]).map((motherboard) => 
             <button
               key={motherboard.id}
               className="product-card"
@@ -120,7 +124,7 @@ export function ComponentSidebar({
               <span>{motherboard.ramType}</span>
               <span>{motherboard.price} kr</span>
             </button>
-          ))}
+          )}
         </div>
       )}
       {selectedCategory === "RAM" && (
@@ -216,6 +220,28 @@ export function ComponentSidebar({
           ))}
         </div>
       )}
+
+      {selectedCategory === "Storage" && (
+        <div className="product-list">
+          <h3>Select Storage</h3>
+
+          {(storage as Storage[]).map((drive) => (
+            <button
+            key={drive.id}
+            className="product-card"
+            onClick={() => onStorageSelect(drive)}
+            >
+              <strong>{drive.name}</strong>
+              <span>{drive.interface}</span>
+              <span>{drive.capacity} GB</span>
+              <span>{drive.price} kr</span>
+            </button>
+          
+        ))}
+        </div>
+      )}
+
+      
     </aside>
   );
 }

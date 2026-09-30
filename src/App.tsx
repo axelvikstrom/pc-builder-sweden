@@ -12,6 +12,7 @@ import type { Ram } from "./types/ram";
 import type { PcCase } from "./types/case";
 import type { Psu } from "./types/psu";
 import type { Cooling } from "./types/cooling";
+import type { Storage } from "./types/storage";
 
 import type { Build } from "./types/build";
 
@@ -24,6 +25,7 @@ function App() {
     pcCase: null,
     psu: null,
     cooling: null,
+    storage: null,
   });
 
   function handleCpuSelect(cpu: Cpu) {
@@ -74,6 +76,13 @@ function App() {
     }));
   }
 
+  function handleStorageSelect(storage: Storage) {
+    setBuild((currentBuild) => ({
+      ...currentBuild,
+      storage: storage,
+    }));
+  }
+
   return (
     <div className="app-layout">
       
@@ -85,6 +94,7 @@ function App() {
       onCaseSelect={handleCaseSelect}
       onPsuSelect={handlePsuSelect}
       onCoolingSelect={handleCoolingSelect}
+      onStorageSelect={handleStorageSelect}
       />
 
       <PcViewer />

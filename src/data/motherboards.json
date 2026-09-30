@@ -6,9 +6,11 @@
     "socket": "AM5",
     "formFactor": "ATX",
     "ramType": "DDR5",
-    "price": 3490,
     "ramSlots": 4,
-    "maxRam": 256
+    "maxRam": 256,
+    "m2Slots": 4,
+    "sataPorts": 4,  
+    "price": 3490
   },
   {
     "id": "mb-2",
@@ -17,6 +19,10 @@
     "socket": "AM5",
     "formFactor": "ATX",
     "ramType": "DDR5",
+    "ramSlots": 4,
+    "maxRam": 128,
+    "m2Slots": 2,
+    "sataPorts": 4,
     "price": 4290
   },
   {
@@ -26,6 +32,10 @@
     "socket": "LGA1851",
     "formFactor": "ATX",
     "ramType": "DDR5",
+    "ramSlots": 4,
+    "maxRam": 64,
+    "m2Slots": 1,
+    "sataPorts": 4,
     "price": 4990
   }
 ]

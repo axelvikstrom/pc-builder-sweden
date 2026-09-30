@@ -15,7 +15,8 @@ export function BuildSummary({
   (build.ram?.price ?? 0) +
   (build.pcCase?.price ?? 0) +
   (build.psu?.price ?? 0) +
-  (build.cooling?.price ?? 0);
+  (build.cooling?.price ?? 0) +
+  (build.storage?.price ?? 0);
 
   const compatibilityResults = checkCompatibility(build);
 
@@ -48,7 +49,7 @@ export function BuildSummary({
         </p>
 
         <p>
-          Storage: -
+          Storage: {build.storage ? build.storage.name : "-"}
         </p>
 
         <p>
