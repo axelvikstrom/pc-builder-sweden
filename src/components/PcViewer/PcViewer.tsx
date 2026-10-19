@@ -6,6 +6,7 @@ import { GenericCase } from "./GenericCase";
 
 export function PcViewer() {
     const [autoRotate, setAutoRotate] = useState(true);
+    const [isPanelOpen, setIsPanelOpen] = useState(false);
 
     function handleManualInteraction() {
         setAutoRotate(false);
@@ -16,6 +17,14 @@ export function PcViewer() {
       <h2>PC Viewer</h2>
 
       <div className="pc-canvas">
+        <button
+            className="panel-toggle"
+            onClick={() => setIsPanelOpen((current) => !current)}
+            >
+                {isPanelOpen ? "Close panel" : "Open panel"}
+            </button>
+
+
         <Canvas
           camera={{
             position: [7, 5, 8],
@@ -34,9 +43,10 @@ export function PcViewer() {
             intensity={1}
           />
 
-          <GenericCase />
+          <GenericCase isPanelOpen={isPanelOpen} />
 
           <OrbitControls
+            target={[0, 0, 0]}
             enableDamping
             dampingFactor={0.05}
             autoRotate={autoRotate}

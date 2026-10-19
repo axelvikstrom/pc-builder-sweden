@@ -5,12 +5,14 @@ type GenericCaseProps = {
     width?: number;
     height?: number;
     depth?: number;
+    isPanelOpen?: boolean;
 };
 
 export function GenericCase( {
     width = 215,
     height = 447,
     depth = 469,
+    isPanelOpen = false,
 }:  GenericCaseProps ) {
     const scaleFactor = 0.01;
 
@@ -58,6 +60,7 @@ export function GenericCase( {
             height={h}
             depth={d}
             panelThickness={panelThickness}
+            isOpen={isPanelOpen}
             />
 
             {/* PSU Shroud */}
