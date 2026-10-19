@@ -97,7 +97,7 @@ function App() {
       onStorageSelect={handleStorageSelect}
       />
 
-      <PcViewer />
+      <PcViewer build={build} />
 
       <BuildSummary build={build} />
     </div>

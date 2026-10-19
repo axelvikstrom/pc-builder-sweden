@@ -5,6 +5,11 @@
     "brand": "NVIDIA",
     "vram": 12,
     "power": 250,
+
+    "lengthMm": 304,
+    "heightMm": 140,
+    "widthMm": 50,
+
     "price": 7490
   },
   {
@@ -13,6 +18,11 @@
     "brand": "NVIDIA",
     "vram": 16,
     "power": 360,
+    
+    "lengthMm": 200,
+    "heightMm": 100,
+    "widthMm": 20,
+
     "price": 13990
   },
   {
@@ -21,6 +31,11 @@
     "brand": "AMD",
     "vram": 16,
     "power": 304,
+    
+    "lengthMm": 600,
+    "heightMm": 400,
+    "widthMm": 150,
+
     "price": 8990
   }
 ]

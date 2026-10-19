@@ -98,6 +98,21 @@
     border: 1px solid #f85149;
 }
 
+
+.viewer-empty-state 
+{
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #7f8792;
+  pointer-events: none;
+  z-index: 1;
+}
+
 .pc-canvas 
 {
     position: relative;
@@ -110,8 +125,8 @@
 
     overflow: hidden;
     background: #101318;
+    
 }
-
 
 .panel-toggle {
   position: absolute;
