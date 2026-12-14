@@ -4,7 +4,7 @@ type GpuModelProps = {
     widthMm: number;
 };
 
-export function GpuModel ({
+export function GpuModel({
     lengthMm,
     heightMm,
     widthMm,
@@ -17,7 +17,7 @@ export function GpuModel ({
 
     return (
         <mesh>
-            <boxGeometry args = {[height, width, length]} />
+            <boxGeometry args={[height, width, length]} />
             <meshStandardMaterial color="#30343b" />
         </mesh>
     );

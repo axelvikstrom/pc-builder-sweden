@@ -17,7 +17,7 @@ export function SidePanel({
     depth,
     panelThickness,
     isOpen,
-    
+
 }: SidePanelProps) {
     const meshRef = useRef<THREE.Mesh>(null);
 
@@ -36,7 +36,7 @@ export function SidePanel({
         );
 
         const material = meshRef.current.material as THREE.MeshStandardMaterial;
-        
+
         const targetOpacity = isOpen ? 0 : 0.25;
 
         material.opacity = THREE.MathUtils.lerp(
@@ -48,8 +48,8 @@ export function SidePanel({
 
     return (
         <mesh
-        ref={meshRef}
-        position={[isOpen ? openX : closedX, 0, 0]}>
+            ref={meshRef}
+            position={[isOpen ? openX : closedX, 0, 0]}>
             <boxGeometry args={[panelThickness, height, depth]} />
             <meshStandardMaterial
                 color="#6f8793"

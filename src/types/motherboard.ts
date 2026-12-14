@@ -1,21 +1,21 @@
-export type Motherboard = 
-{
-    id: string;
-    name: string;
-    brand: string;
+export type Motherboard =
+    {
+        id: string;
+        name: string;
+        brand: string;
 
-    socket: string;
-    formFactor: string;
+        socket: string;
+        formFactor: string;
 
-    widthMm: number;
-    heightMm: number;
+        widthMm: number;
+        heightMm: number;
 
-    ramType: string;
-    ramSlots: number;
-    maxRam: number;
+        ramType: string;
+        ramSlots: number;
+        maxRam: number;
 
-    m2Slots: number;
-    sataPorts: number;
+        m2Slots: number;
+        sataPorts: number;
 
-    price: number;
-};
+        price: number;
+    };

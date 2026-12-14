@@ -4,7 +4,10 @@
     "name": "Noctua NH-D15",
     "brand": "Noctua",
     "type": "Air",
-    "supportedSockets": ["AM5", "LGA1851"],
+    "supportedSockets": [
+      "AM5",
+      "LGA1851"
+    ],
     "height": 165,
     "radiatorSize": null,
     "price": 1290
@@ -14,7 +17,10 @@
     "name": "be quiet! Pure Rock 3",
     "brand": "be quiet!",
     "type": "Air",
-    "supportedSockets": ["AM5", "LGA1851"],
+    "supportedSockets": [
+      "AM5",
+      "LGA1851"
+    ],
     "height": 154,
     "radiatorSize": null,
     "price": 549
@@ -24,7 +30,10 @@
     "name": "Corsair H100i 240",
     "brand": "Corsair",
     "type": "AIO",
-    "supportedSockets": ["AM5", "LGA1851"],
+    "supportedSockets": [
+      "AM5",
+      "LGA1851"
+    ],
     "height": null,
     "radiatorSize": 240,
     "price": 1590

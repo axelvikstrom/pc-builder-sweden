@@ -10,7 +10,12 @@
     ],
     "maxGpuLength": 355,
     "maxCpuCoolerHeight": 170,
-    "supportedRadiatorSizes": [120, 240, 280, 360],
+    "supportedRadiatorSizes": [
+      120,
+      240,
+      280,
+      360
+    ],
     "price": 1690
   },
   {
@@ -24,7 +29,12 @@
     ],
     "maxGpuLength": 365,
     "maxCpuCoolerHeight": 165,
-    "supportedRadiatorSizes": [120, 240, 280, 360],
+    "supportedRadiatorSizes": [
+      120,
+      240,
+      280,
+      360
+    ],
     "price": 1190
   },
   {
@@ -36,7 +46,11 @@
     ],
     "maxGpuLength": 330,
     "maxCpuCoolerHeight": 155,
-    "supportedRadiatorSizes": [120, 240, 280],
+    "supportedRadiatorSizes": [
+      120,
+      240,
+      280
+    ],
     "price": 1090
   }
 ]

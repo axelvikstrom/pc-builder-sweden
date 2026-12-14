@@ -16,6 +16,8 @@ import type { Storage } from "./types/storage";
 
 import type { Build } from "./types/build";
 
+import { isRamCompatibleWithMotherboard } from "./compatibility/ramMotherboard";
+
 function App() {
   const [build, setBuild] = useState<Build>({
     cpu: null,
@@ -35,17 +37,28 @@ function App() {
     }));
   }
 
-  function handleGpuSelect(gpu : Gpu) {
+  function handleGpuSelect(gpu: Gpu) {
     setBuild((currentBuild) => ({
       ...currentBuild,
       gpu: gpu,
     }));
   }
-   function handleMotherboardSelect(motherboard : Motherboard) {
-    setBuild((currentBuild) => ({
-      ...currentBuild,
-      motherboard: motherboard,
-    }));
+  function handleMotherboardSelect(motherboard: Motherboard) {
+    setBuild((currentBuild) => {
+      const cpuStillFits =
+        currentBuild.cpu?.socket === motherboard.socket;
+
+      const ramStillFits =
+        currentBuild.ram !== null &&
+        isRamCompatibleWithMotherboard(currentBuild.ram, motherboard);
+
+      return {
+        ...currentBuild,
+        motherboard,
+        cpu: cpuStillFits ? currentBuild.cpu : null,
+        ram: ramStillFits ? currentBuild.ram : null,
+      };
+    });
   }
 
   function handleRamSelect(ram: Ram) {
@@ -56,10 +69,23 @@ function App() {
   }
 
   function handleCaseSelect(pcCase: PcCase) {
-    setBuild((currentBuild) => ({
-      ...currentBuild,
-      pcCase: pcCase,
-    }));
+    setBuild((currentBuild) => {
+      const motherboardStillFits =
+        currentBuild.motherboard !== null &&
+        pcCase.supportedMotherboardFormFactors.includes(
+          currentBuild.motherboard.formFactor,
+        );
+
+      return {
+        ...currentBuild,
+        pcCase,
+        motherboard: motherboardStillFits
+          ? currentBuild.motherboard
+          : null,
+        cpu: motherboardStillFits ? currentBuild.cpu : null,
+        ram: motherboardStillFits ? currentBuild.ram : null,
+      };
+    });
   }
 
   function handlePsuSelect(psu: Psu) {
@@ -85,16 +111,18 @@ function App() {
 
   return (
     <div className="app-layout">
-      
-      <ComponentSidebar 
-      onCpuSelect={handleCpuSelect}
-      onGpuSelect={handleGpuSelect}
-      onMotherboardSelect={handleMotherboardSelect} 
-      onRamSelect={handleRamSelect}
-      onCaseSelect={handleCaseSelect}
-      onPsuSelect={handlePsuSelect}
-      onCoolingSelect={handleCoolingSelect}
-      onStorageSelect={handleStorageSelect}
+
+      <ComponentSidebar
+        selectedMotherboard={build.motherboard}
+        selectedCase={build.pcCase}
+        onCpuSelect={handleCpuSelect}
+        onGpuSelect={handleGpuSelect}
+        onMotherboardSelect={handleMotherboardSelect}
+        onRamSelect={handleRamSelect}
+        onCaseSelect={handleCaseSelect}
+        onPsuSelect={handlePsuSelect}
+        onCoolingSelect={handleCoolingSelect}
+        onStorageSelect={handleStorageSelect}
       />
 
       <PcViewer build={build} />

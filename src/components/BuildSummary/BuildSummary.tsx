@@ -8,22 +8,22 @@ type BuildSummaryProps = {
 export function BuildSummary({
   build,
 }: BuildSummaryProps) {
-  const totalPrice = 
-  (build.cpu?.price ?? 0) +
-  (build.gpu?.price ?? 0) +
-  (build.motherboard?.price ?? 0) +
-  (build.ram?.price ?? 0) +
-  (build.pcCase?.price ?? 0) +
-  (build.psu?.price ?? 0) +
-  (build.cooling?.price ?? 0) +
-  (build.storage?.price ?? 0);
+  const totalPrice =
+    (build.cpu?.price ?? 0) +
+    (build.gpu?.price ?? 0) +
+    (build.motherboard?.price ?? 0) +
+    (build.ram?.price ?? 0) +
+    (build.pcCase?.price ?? 0) +
+    (build.psu?.price ?? 0) +
+    (build.cooling?.price ?? 0) +
+    (build.storage?.price ?? 0);
 
   const compatibilityResults = checkCompatibility(build);
 
   const estimatedPower =
-  (build.cpu?.power ?? 0) +
-  (build.gpu?.power ?? 0) +
-  100;
+    (build.cpu?.power ?? 0) +
+    (build.gpu?.power ?? 0) +
+    100;
 
   return (
     <aside className="panel">
@@ -31,7 +31,7 @@ export function BuildSummary({
 
       <div className="summary-list">
         <p>Case: {build.pcCase ? build.pcCase.name : "-"}</p>
-      
+
         <p>
           CPU: {build.cpu ? build.cpu.name : "-"}
         </p>
@@ -41,7 +41,7 @@ export function BuildSummary({
         </p>
 
         <p>
-          Motherboard: {build.motherboard ? build.motherboard.name: "-"}
+          Motherboard: {build.motherboard ? build.motherboard.name : "-"}
         </p>
 
         <p>
@@ -58,7 +58,7 @@ export function BuildSummary({
 
         <p>
           Cooling: - {build.cooling ? build.cooling.name : "-"}
-          </p>
+        </p>
       </div>
 
       <hr />
@@ -77,13 +77,13 @@ export function BuildSummary({
 
       {compatibilityResults.map((result, index) => (
         <div
-        key={index}
-        className={`compatibility-result ${result.status.toLowerCase()}`}
+          key={index}
+          className={`compatibility-result ${result.status.toLowerCase()}`}
         >
-        <strong></strong>
-        <p>{result.message}</p>
+          <strong></strong>
+          <p>{result.message}</p>
         </div>
-    ))}
+      ))}
     </aside>
   );
 }

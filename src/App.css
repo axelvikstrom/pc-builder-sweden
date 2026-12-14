@@ -1,5 +1,4 @@
-.app-layout 
-{
+.app-layout {
     display: grid;
     grid-template-columns: 260px 1fr 300px;
     min-height: 100vh;
@@ -7,28 +6,24 @@
     color: white;
 }
 
-.panel 
-{
+.panel {
     padding: 24px;
     background: #171a21;
 }
 
-.pc-viewer 
-{
+.pc-viewer {
     padding: 24px;
     display: flex;
     flex-direction: column;
 }
 
-.component-list 
-{
+.component-list {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.component-list button 
-{
+.component-list button {
     padding: 14px;
     border: none;
     border-radius: 8px;
@@ -38,21 +33,18 @@
     text-align: left;
 }
 
-.component-list button:hover 
-{
+.component-list button:hover {
     background: #303744;
 }
 
-.product-list 
-{
+.product-list {
     margin-top: 24px;
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.product-card 
-{
+.product-card {
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -63,58 +55,51 @@
 
     background: #20252e;
     color: white;
-    
+
     text-align: left;
     cursor: pointer;
 }
 
-.product-card:hover 
-{
+.product-card:hover {
     background: #2b323d;
 }
 
-.compatibility-result 
-{
+.compatibility-result {
     margin-top: 12px;
     padding: 12px;
     border-radius: 8px;
 }
 
-.compatibility-result.compatible 
-{
+.compatibility-result.compatible {
     background: rgba(46, 160, 67, 0.15);
     border: 1px solid #2ea043;
 }
 
-.compatibility-result.warning 
-{
+.compatibility-result.warning {
     background: rgba(210, 153, 34, 0.15);
     border: 1px solid #d29922;
 }
 
-.compatibility-result.incompatible 
-{
+.compatibility-result.incompatible {
     background: rgba(248, 81, 73, 0.15);
     border: 1px solid #f85149;
 }
 
 
-.viewer-empty-state 
-{
-  position: absolute;
-  inset: 0;
+.viewer-empty-state {
+    position: absolute;
+    inset: 0;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  color: #7f8792;
-  pointer-events: none;
-  z-index: 1;
+    color: #7f8792;
+    pointer-events: none;
+    z-index: 1;
 }
 
-.pc-canvas 
-{
+.pc-canvas {
     position: relative;
     flex: 1;
     min-height: 500px;
@@ -125,27 +110,26 @@
 
     overflow: hidden;
     background: #101318;
-    
+
 }
 
 .panel-toggle {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 10;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
 
-  padding: 8px 12px;
-  border: 1px solid #3c4654;
-  border-radius: 8px;
+    padding: 8px 12px;
+    border: 1px solid #3c4654;
+    border-radius: 8px;
 
-  background: rgba(20, 24, 30, 0.9);
-  color: white;
+    background: rgba(20, 24, 30, 0.9);
+    color: white;
 
-  cursor: pointer;
+    cursor: pointer;
 }
 
-.viewer-controls 
-{
+.viewer-controls {
     position: absolute;
     top: 16px;
     right: 16px;
@@ -155,8 +139,7 @@
     gap: 8px;
 }
 
-.viewer-controls button 
-{
+.viewer-controls button {
     padding: 8px 12px;
     border: 1px solid #3c4654;
     border-radius: 8px;
@@ -165,7 +148,6 @@
     cursor: pointer;
 }
 
-.viewer-controls button:hover 
-{
+.viewer-controls button:hover {
     background: #2a313b;
 }

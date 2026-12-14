@@ -1,5 +1,19 @@
 import type { Build } from "../types/build"
 import type { CompatibilityResult } from "./types"
+import type { Motherboard } from "../types/motherboard";
+import type { Ram } from "../types/ram";
+
+
+export function isRamCompatibleWithMotherboard(
+    ram: Ram,
+    motherboard: Motherboard,
+): boolean {
+    return (
+        ram.type === motherboard.ramType &&
+        ram.modules <= motherboard.ramSlots &&
+        ram.totalCapacity <= motherboard.maxRam
+    );
+}
 
 export function checkRamMotherboard(
     build: Build
